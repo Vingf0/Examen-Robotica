@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Robot Planar 2 GDL – EP1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+  <!-- ENLACE CORRECTO A LA HOJA DE ESTILOS -->
+   <header>
+    <h1>Robot planar de 2 GDL – Interfaz Web</h1>
+    <p class="subtitle">EP1 • l1 = l2 = 12 cm • Pinza = 2 cm • ti = 0 s • tf = 20 s</p>
+  </header>
+<body>
+  <main class="layout">
+    <!-- Panel izquierdo: canvas y controles -->
+    <section class="left">
+      <div class="canvas-wrap">
+        <canvas id="robotCanvas" width="600" height="600" aria-label="Vista del robot"></canvas>
+      </div>
+
+      <fieldset class="controls">
+        <legend>Controles del TCP (cartesiano)</legend>
+        <div class="row">
+          <label for="xd">x<sub>d</sub> [cm]</label>
+          <input id="xd" type="number" step="0.1" value="14" />
+          <label for="yd">y<sub>d</sub> [cm]</label>
+          <input id="yd" type="number" step="0.1" value="14" />
+        </div>
+
+        <div class="row">
+          <label for="branch">Solución IK</label>
+          <select id="branch">
+            <option value="down" selected>“Codo abajo”</option>
+            <option value="up">“Codo arriba”</option>
+          </select>
+
+          <label for="animate">Animar robot</label>
+          <input id="animate" type="checkbox" />
+        </div>
+
+        <div class="row">
+          <button id="btnMove">Mover al (x<sub>d</sub>, y<sub>d</sub>)</button>
+          <button id="btnHome">Ir a posición inicial</button>
+          <button id="btnClear">Limpiar trayectoria</button>
+        </div>
+
+        <small>
+          * Si (x<sub>d</sub>, y<sub>d</sub>) está fuera del espacio de trabajo, se mostrará una advertencia.<br/>
+          * La trayectoria cartesiana (quintica) se dibuja como línea punteada; el robot puede no seguirla punto a punto.
+        </small>
+      </fieldset>
+
+      <details class="details">
+        <summary>Especificaciones (desde el PDF)</summary>
+        <ul>
+          <li>a) l<sub>1</sub> = l<sub>2</sub> = 12 cm</li>
+          <li>b) Pinza (herramienta) = 2 cm</li>
+          <li>c) Ingresar (x<sub>d</sub>, y<sub>d</sub>) y mover instantáneamente</li>
+          <li>d) Si está fuera del alcance, mostrar advertencia</li>
+          <li>e) Posición inicial: x<sub>i</sub> = y<sub>i</sub> = 0.14 m (14 cm), con q<sub>1</sub> = 90°</li>
+          <li>f) t<sub>i</sub> = 0 s, t<sub>f</sub> = 20 s (un segmento)</li>
+          <li>g) Graficar q<sub>1d</sub>(t) y q<sub>2d</sub>(t), actualizar con cada cambio</li>
+          <li>h) Dibujar trayectoria cartesiana con línea punteada</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Panel derecho: gráficas de q1d(t), q2d(t) -->
+    <section class="right">
+      <div class="plot">
+        <h3>q<sub>1d</sub>(t) [rad]</h3>
+        <canvas id="plotQ1" width="600" height="200"></canvas>
+      </div>
+      <div class="plot">
+        <h3>q<sub>2d</sub>(t) [rad]</h3>
+        <canvas id="plotQ2" width="600" height="200"></canvas>
+      </div>
+
+      <fieldset class="controls">
+        <legend>Tiempo de la trayectoria</legend>
+        <div class="row">
+          <label for="ti">t<sub>i</sub> [s]</label>
+          <input id="ti" type="number" step="0.1" value="0" />
+          <label for="tf">t<sub>f</sub> [s]</label>
+          <input id="tf" type="number" step="0.1" value="20" />
+          <button id="btnRecalc">Recalcular Trayectoria</button>
+        </div>
+      </fieldset>
+    </section>
+  </main>
+</body>
+
+  <footer class="foot">
+    <small>Hecho por: Irving • Curso: Robótica • Primer Examen Parcial</small>
+  </footer>
+
+  <!-- ENLACE CORRECTO AL SCRIPT; 'defer' asegura que el DOM ya existe -->
+  <script src="app.js" defer></script>
+  </html>
+</html>
